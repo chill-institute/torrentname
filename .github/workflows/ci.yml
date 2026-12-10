@@ -44,8 +44,10 @@ jobs:
       - name: Verify
         run: mise run verify
 
-      - name: Smoke-test semantic-release
-        run: mise run release:smoke
+      - name: Check release config
+        uses: chill-institute/.github/.github/actions/release@93f95c4118f5f25e34ac5c64f98ba3330d15f823 # v1.2.0
+        with:
+          mode: check
 
       - name: Scan pushed range
         if: ${{ !cancelled() }}
@@ -123,35 +125,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26.15.0"
-          package-manager-cache: false
-
-      - name: Install locked semantic-release
-        run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
-
-      - name: Mint a chill-ci token
-        id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - name: Publish GitHub release
+        id: release
+        uses: chill-institute/.github/.github/actions/release@93f95c4118f5f25e34ac5c64f98ba3330d15f823 # v1.2.0
         with:
           client-id: ${{ vars.CHILL_CI_APP_CLIENT_ID }}
           private-key: ${{ secrets.CHILL_CI_APP_PRIVATE_KEY }}
-          owner: chill-institute
-          repositories: torrentname
-          permission-contents: write
-
-      - name: Publish GitHub release
-        id: release
-        run: node .github/release/release.mjs
-        env:
-          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
 
       - name: Verify immutable release
         if: steps.release.outputs.new_release_published == 'true'
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ steps.release.outputs.token }}
           RELEASE_TAG: ${{ steps.release.outputs.new_release_git_tag }}
         run: |
           for attempt in {1..12}; do
