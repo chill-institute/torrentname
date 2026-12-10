@@ -17,4 +17,4 @@ fixtures:jackett` (`JACKETT_BASE_URL` overrides the address). The generator
 strips URLs and credentials; commit only representative fixtures and minimized
 fuzz repros.
 
-[CI](./.github/workflows/ci.yml) · [release rules](./.releaserc.json).
+[CI](./.github/workflows/ci.yml) · [release config](./.releaserc.json) · [release rules](https://github.com/chill-institute/.github/tree/main/.github/actions/release).
