@@ -1939,6 +1939,15 @@ func TestParseEpisodeChains(t *testing.T) {
 		{filename: "Sample Series S01E02 E-AC3 720p", season: 1, episode: 2},
 		{filename: "Sample.Series.S01.1080p.WEB-DL.x264-GRP", season: 1},
 		{filename: "Sample Series Season 2 Complete 1080p", season: 2},
+		{filename: "Sample Series Season 2 Episode 5 720p HDTV x264-GRP", season: 2, episode: 5},
+		{filename: "Sample.Series.Season.1.Episode.12.1080p.WEB-DL.x264-GRP", season: 1, episode: 12},
+		{filename: "Sample Series - Season 3 - Episode 07 - 1080p", season: 3, episode: 7},
+		{filename: "Sample Series Season 4 Episode 101 720p", season: 4, episode: 101},
+		{filename: "Sample Series Season 1 Episode 1-3 720p", season: 1, episode: 1, episodeEnd: 3},
+		{filename: "Sample Series Season 1 Episodes 12 & 13 720p", season: 1, episode: 12, episodeEnd: 13},
+		{filename: "Sample Series Season 1 Episode 1 and 5 720p", season: 1, episode: 1},
+		{filename: "Sample Series Season 1 Episode 5v2 1080p", season: 1, episode: 5},
+		{filename: "Sample Series Season 1 Episode 5 - 1080p", season: 1, episode: 5},
 	}
 
 	for _, tc := range tests {
