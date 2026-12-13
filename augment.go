@@ -13,7 +13,7 @@ var (
 	crossEpisodeChainPattern  = regexp.MustCompile(`(?i)\b[0-9]{1,2}x[0-9]{2}((?:[ .-]+[0-9]{1,2}x[0-9]{2}|-[0-9]{2})+)\b`)
 	crossEpisodeLinkPattern   = regexp.MustCompile(`(?i)(?:([0-9]{1,2})x)?([0-9]{2})`)
 	seasonReleaseTokenPattern = regexp.MustCompile(`(?i)\bSeason[ .-]+[0-9]{1,2}\b`)
-	seasonEpisodeWordsPattern = regexp.MustCompile(`(?i)\bSeason[ .-]+([0-9]{1,2})[ .-]+Episodes?[ .-]+([0-9]{1,3})(?:([ .]*(?:-|&|and)[ .]*)([0-9]{1,3}))?(?:v[0-9]+)?\b`)
+	seasonEpisodeWordsPattern = regexp.MustCompile(`(?i)\b(?:Season[ .-]+|S)([0-9]{1,2})[ .-]+Episodes?[ .-]+([0-9]{1,3})(?:([ .]*(?:-|&|and)[ .]*)([0-9]{1,3}))?(?:v[0-9]+)?\b`)
 	compactRangePattern       = regexp.MustCompile(`(?i)\bS([0-9]{1,2})E([0-9]{1,3})[ .-]+([0-9]{1,3})(?:[ .-]+of[ .-]+[0-9]{1,3})?\b`)
 	yearTokenPattern          = regexp.MustCompile(`\b(?:19[0-9]{2}|20[0-9]{2})\b`)
 	resolutionTokenPattern    = regexp.MustCompile(`(?i)\b(?:` + tokenPatternAlternates(resolutionCatalog, broadResolutionAliasContextPattern, `[0-9]{3,4}p`) + `)\b`)
