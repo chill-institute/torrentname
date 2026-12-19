@@ -60,7 +60,6 @@ jobs:
     timeout-minutes: 10
     concurrency:
       group: verify-${{ github.workflow }}-${{ github.ref }}-fuzz
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: read
     steps:
@@ -84,7 +83,6 @@ jobs:
     timeout-minutes: 10
     concurrency:
       group: verify-${{ github.workflow }}-${{ github.ref }}-benchmarks
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: read
     steps:

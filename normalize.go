@@ -208,10 +208,6 @@ func normalizeAudioRich(value string) string {
 	}
 }
 
-func compactUpperToken(value string) string {
-	return compactKey(value)
-}
-
 func normalizeDDPlus(collapsed string) string {
 	channel := normalizeChannelFromCollapsed(collapsed)
 	if strings.Contains(collapsed, "atmos") {
