@@ -92,9 +92,6 @@ func submatchStrings(value string, loc []int) []string {
 	return match
 }
 
-// applyEpisodeChain reads chain links of [match, season, episode], such as
-// S01E01-S01E02, 2x01 2x02, or 1x01-02. A link without a season continues
-// the first link's season; a link naming another season voids the range.
 func applyEpisodeChain(info *TorrentInfo, links [][]string, dashed bool) {
 	season := atoiOrZero(links[0][1])
 	episodes := make([]int, 0, len(links))
@@ -112,9 +109,6 @@ func applyEpisodeChain(info *TorrentInfo, links [][]string, dashed bool) {
 	info.EpisodeEnd = chainedEpisodeEnd(episodes, dashed)
 }
 
-// chainedEpisodeEnd returns the last episode when the chain proves a range,
-// or zero. Two episodes joined by a dash are a range bounded by its ends;
-// any other chain lists episodes, so each must follow the previous one.
 func chainedEpisodeEnd(episodes []int, dashed bool) int {
 	last := episodes[len(episodes)-1]
 	if len(episodes) == 2 && dashed {

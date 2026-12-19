@@ -32,7 +32,6 @@ func workflows(t *testing.T) map[string]string {
 	return out
 }
 
-// zizmor (mise run actions) owns action pinning and dangerous triggers.
 func TestOrgWorkflowInvariants(t *testing.T) {
 	for name, w := range workflows(t) {
 		t.Run(name, func(t *testing.T) {
